@@ -19,6 +19,15 @@ from pathlib import Path
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 IG_URL_RE = re.compile(r"instagram\.com/([A-Za-z0-9._]+)", re.IGNORECASE)
+# Segmen pertama URL Instagram yang bukan nama pengguna: tautan kiriman
+# (/p/...), reel, jelajah, masuk akun, cerita, pesan, dan halaman
+# bantuan/hukum. Tanpa daftar ini segmen itu salah terbaca jadi handle
+# karangan seperti @p atau @explore.
+IG_SEGMEN_CADANGAN = frozenset({
+    "about", "accounts", "api", "blog", "developer", "direct",
+    "explore", "help", "legal", "p", "privacy", "reel", "reels",
+    "stories", "terms", "tv",
+})
 IG_HANDLE_RE = re.compile(r"(?<![A-Za-z0-9._@])@([A-Za-z0-9._]{2,30})")
 # Nomor seluler Indonesia: 08 diikuti 8-11 digit, atau +62 8 diikuti
 # 7-10 digit. Batas (?<!\d) dan (?!\d) mencegah nomor order panjang
@@ -84,7 +93,7 @@ def ekstrak_kontak(teks):
                     normalisasi_whatsapp(cocok), nomor_baris, sumber)
         for cocok in IG_URL_RE.findall(cari):
             nama = cocok.strip("._")
-            if nama:
+            if nama and nama.lower() not in IG_SEGMEN_CADANGAN:
                 _tambah(daftar, terlihat, "instagram",
                         "@" + nama, nomor_baris, sumber)
         for cocok in IG_HANDLE_RE.findall(polos):

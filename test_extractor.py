@@ -25,6 +25,16 @@ class T(unittest.TestCase):
         r=ekstrak_kontak("telp (+62) 812-0000-0000"); self.assertEqual(r[0]["nilai"],"+6281200000000")
     def test_telepon_rumah_bukan_whatsapp(self):
         self.assertEqual(ekstrak_kontak("kantor +62 21 5550 123"),[])
+    def test_url_instagram_bukan_profil_bukan_handle(self):
+        for url in ("https://instagram.com/p/Contoh123/",
+                    "https://instagram.com/reel/Contoh123/",
+                    "https://instagram.com/explore/",
+                    "https://instagram.com/accounts/login/",
+                    "https://instagram.com/stories/contoh.kopi/123/",
+                    "https://instagram.com/direct/inbox/"):
+            self.assertEqual(ekstrak_kontak("lihat " + url), [], url)
+    def test_url_profil_instagram_tetap_ketemu(self):
+        r=ekstrak_kontak("profil https://instagram.com/contoh.kopi/"); self.assertEqual(r[0]["nilai"],"@contoh.kopi")
     def test_dedup(self):
         r=ekstrak_kontak("@contoh.kopi https://instagram.com/contoh.kopi"); self.assertEqual(len(r),1)
 if __name__=="__main__": unittest.main()

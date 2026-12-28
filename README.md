@@ -12,6 +12,7 @@ Extract publicly listed WhatsApp, Instagram, and email contacts from page text, 
 - Every contact carries the source line number where it was found, so results can be re-checked.
 - Indonesian WhatsApp normalization for +62 and 08 formats, including `(+62) 812-...`.
 - Only plausible mobile numbers are accepted, so order numbers, landlines, and trailing digits such as a year are not misread as WhatsApp numbers.
+- Non-profile Instagram URLs (posts, reels, explore, login, stories, direct messages) are not misread as handles such as `@p` or `@explore`.
 - Contacts that are not written down are reported as not found, never invented.
 - Python 3 standard library only, with unit tests.
 
