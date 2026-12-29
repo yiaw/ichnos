@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/logo.svg" alt="Public Contact Extract logo" width="96"></p>
+<p align="center"><img src="assets/logo.svg" alt="Ichnos logo" width="96"></p>
 
-# Public Contact Extract
+# Ichnos
 
 Extract publicly listed WhatsApp, Instagram, and email contacts from page text, each with its source line.
 
